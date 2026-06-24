@@ -1,4 +1,4 @@
-import { supabase, type HealthSampleRow } from "./supabase";
+import { supabase, type HealthSampleRow } from "../../shared/api/supabase";
 
 /** PostgREST typically caps at ~1000 rows per request; fetch all pages. */
 const PAGE_SIZE = 1000;

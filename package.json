@@ -1,0 +1,13 @@
+{
+  "name": "vitaflow",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w vitalflow-web",
+    "build": "npm run build -w vitalflow-web",
+    "typecheck": "npm run build -w vitalflow-web"
+  }
+}

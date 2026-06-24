@@ -1,44 +1,34 @@
 import type { User } from "@supabase/supabase-js";
+import {
+  DASHBOARD_METRIC_IDS,
+  DATA_METRIC_IDS,
+  ECG_METRIC_ID,
+  isSleepHoursMetric,
+  SLEEP_METRIC_IDS,
+  VITAL_METRIC_IDS,
+} from "@vitaflow/shared";
 
 /** Key in `user.user_metadata` for which metrics to show on the dashboard. */
 export const DASHBOARD_VISIBLE_METRICS_KEY = "dashboard_visible_metrics";
 
-/** `health_samples` metric id for Apple Watch ECG (aligned with iOS). */
-export const ECG_METRIC_ID = "ecg_classification" as const;
+export { ECG_METRIC_ID, isSleepHoursMetric };
 
 /** Vital signs only (no sleep, no ECG). */
-export const VITAL_METRIC_OPTIONS: { id: string }[] = [
-  { id: "heart_rate" },
-  { id: "respiratory_rate" },
-  { id: "body_temperature" },
-  { id: "oxygen_saturation" },
-];
+export const VITAL_METRIC_OPTIONS: { id: string }[] = VITAL_METRIC_IDS.map((id) => ({ id }));
 
 /** Sleep metrics only — for the Sleep page. */
-export const SLEEP_METRIC_OPTIONS: { id: string }[] = [
-  { id: "sleep_asleep_hours" },
-  { id: "sleep_phase_core_hours" },
-  { id: "sleep_phase_deep_hours" },
-  { id: "sleep_phase_rem_hours" },
-  { id: "sleep_phase_awake_hours" },
-  { id: "sleep_phase_unspecified_hours" },
-];
+export const SLEEP_METRIC_OPTIONS: { id: string }[] = SLEEP_METRIC_IDS.map((id) => ({ id }));
 
 /** Data home: vitals + sleep, no ECG (ECG classification lives under ECG). */
-export const DATA_METRIC_OPTIONS: { id: string }[] = [...VITAL_METRIC_OPTIONS, ...SLEEP_METRIC_OPTIONS];
+export const DATA_METRIC_OPTIONS: { id: string }[] = DATA_METRIC_IDS.map((id) => ({ id }));
 
 /** All toggles in settings (including ECG — for compatibility with saved profiles). */
-export const DASHBOARD_METRIC_OPTIONS: { id: string }[] = [...DATA_METRIC_OPTIONS, { id: ECG_METRIC_ID }];
+export const DASHBOARD_METRIC_OPTIONS: { id: string }[] = DASHBOARD_METRIC_IDS.map((id) => ({ id }));
 
 /** Comparison: same as Data (no ECG). */
-export const COMPARISON_METRIC_OPTIONS: { id: string }[] = DATA_METRIC_OPTIONS;
+export const COMPARISON_METRIC_OPTIONS: { id: string }[] = DATA_METRIC_IDS.map((id) => ({ id }));
 
 const ALLOWED = new Set(DASHBOARD_METRIC_OPTIONS.map((o) => o.id));
-
-/** Hours of sleep per night or sleep phase (values in hours). */
-export function isSleepHoursMetric(metric: string): boolean {
-  return metric === "sleep_asleep_hours" || metric.startsWith("sleep_phase_");
-}
 
 /**
  * `null` — user has not saved a choice yet; show every metric that has data.

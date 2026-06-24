@@ -4,7 +4,7 @@
 
 **VitalFlow** is a personal bridge between **Apple Health** on iPhone and a **metrics web app**: data syncs from the phone (target: **about once per day**), and the site shows an up-to-date history.
 
-**Stack in this repo:** **Supabase** (Postgres + Auth + Row Level Security) + **iOS (SwiftUI + HealthKit)** + **web (Vite + React)**. The site builds to static files and can be hosted on **GitHub Pages**; after sign-in, the browser talks to Supabase over HTTPS.
+**Stack in this repo:** **Supabase** (Postgres + Auth + Row Level Security) + **iOS (SwiftUI + HealthKit)** + **web (Vite + React)** + **`packages/shared`** (cross-platform metric contracts). Monorepo layout — see `docs/architecture.md`.
 
 ## Quick start
 
@@ -19,9 +19,9 @@
 ### Step 2. Web dashboard locally
 
 ```bash
-cd web
-cp .env.example .env
-# Edit .env: set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+# from repo root (npm workspaces: web + packages/shared)
+cp web/.env.example web/.env
+# Edit web/.env: set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
 npm install
 npm run dev
 ```
@@ -36,7 +36,7 @@ Open the URL Vite prints in the browser, sign up or sign in — after syncing fr
 
 ### Step 4. iOS app
 
-1. Edit `ios/VitalFlow/VitalFlow/Secrets.swift` — set the same **URL** and **anon** key as in Supabase (use placeholders in git; keep real values local only).
+1. Edit `ios/VitalFlow/VitalFlow/Core/Supabase/Secrets.swift` — set the same **URL** and **anon** key as in Supabase (use placeholders in git; keep real values local only).
 2. Open `ios/VitalFlow/VitalFlow.xcodeproj` in Xcode (see `ios/README.md` for target/source setup if needed).
 3. Add the **supabase-swift** package, enable the **HealthKit** capability, and set Health usage descriptions.
 4. Build to a **physical iPhone**, sign in with the same email/password, tap **Request access** → **Sync now**.
@@ -130,9 +130,17 @@ For **personal use** on your own iPhone you can skip the App Store; for distribu
 | Sync | Uploading collected records to cloud storage for the web app |
 | Metric | One measure or aggregate over a period (as defined in the app) |
 
-## Repo status
+## Repo layout
 
-This repo includes: Supabase SQL migrations, the web app under `web/`, iOS app under `ios/VitalFlow/` (`VitalFlow.xcodeproj` + `VitalFlow/` sources), and a workflow for GitHub Pages. Daily background sync on iOS is a next step.
+```
+packages/shared/     # metrics.json, ecg-classification.json (source of truth)
+supabase/            # migrations, config.toml
+ios/                 # HealthKit sync app (App/, Features/, Core/)
+web/                 # React dashboard (app/, features/, entities/, shared/)
+docs/                # architecture.md, data-contract.md
+```
+
+This repo includes: Supabase SQL migrations, the web app under `web/`, iOS app under `ios/VitalFlow/`, shared contracts under `packages/shared/`, and GitHub Actions for Pages deploy + typecheck.
 
 ---
 

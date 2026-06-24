@@ -1,14 +1,14 @@
 import { FormEvent, useRef, useState } from "react";
-import { useI18n } from "../lib/i18n/context";
-import { getAuthRedirectUrl, supabase } from "../lib/supabase";
-import { buildNameMetadata } from "../lib/profile";
+import { buildNameMetadata } from "../../shared/profile";
+import { getAuthRedirectUrl, supabase } from "../../shared/api/supabase";
+import { useI18n } from "../../shared/i18n/context";
 import {
   generateSignupPassword,
   getSignupPasswordChecks,
   getSignupPasswordSummary,
   isSignupPasswordValid,
   SIGNUP_PASSWORD_MIN_LENGTH,
-} from "../lib/password";
+} from "./password";
 
 type AuthMode = "signin" | "signup";
 

@@ -1,22 +1,22 @@
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { supabase } from "./lib/supabase";
+import { AuthPanel } from "../features/auth/AuthPanel";
+import { PasswordRecoveryPanel } from "../features/auth/PasswordRecoveryPanel";
 import {
   clearPasswordRecoveryPending,
   isPasswordRecoveryPending,
   markPasswordRecoveryPending,
-} from "./lib/passwordRecovery";
-import { AuthPanel } from "./components/AuthPanel";
-import { PasswordRecoveryPanel } from "./components/PasswordRecoveryPanel";
-import { Dashboard } from "./components/Dashboard";
-import { EcgPage } from "./components/EcgPage";
-import { LoadingOverlay } from "./components/LoadingOverlay";
-import { MetricComparison } from "./components/MetricComparison";
-import { SettingsPanel } from "./components/SettingsPanel";
-import { useI18n } from "./lib/i18n/context";
-import { resolveInitialLocale } from "./lib/locale";
-import { getDisplayLabel, getProfileName } from "./lib/profile";
-import { applyThemePreference, resolveInitialTheme, writeThemeToStorage } from "./lib/theme";
+} from "../features/auth/passwordRecovery";
+import { Dashboard } from "../features/dashboard/Dashboard";
+import { MetricComparison } from "../features/dashboard/MetricComparison";
+import { EcgPage } from "../features/ecg/EcgPage";
+import { SettingsPanel } from "../features/settings/SettingsPanel";
+import { getDisplayLabel, getProfileName } from "../shared/profile";
+import { supabase } from "../shared/api/supabase";
+import { useI18n } from "../shared/i18n/context";
+import { resolveInitialLocale } from "../shared/locale";
+import { applyThemePreference, resolveInitialTheme, writeThemeToStorage } from "../shared/theme";
+import { LoadingOverlay } from "../shared/ui/LoadingOverlay";
 
 const SIDEBAR_COLLAPSED_KEY = "vitalflow-sidebar-collapsed";
 

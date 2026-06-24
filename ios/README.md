@@ -78,7 +78,7 @@ If the UI shows raw names: `NSHealthShareUsageDescription`, `NSHealthUpdateUsage
 
 ### Step G. Secrets.swift
 
-1. Open **`ios/VitalFlow/VitalFlow/Secrets.swift`** in Xcode (or your editor).
+1. Open **`ios/VitalFlow/VitalFlow/Core/Supabase/Secrets.swift`** in Xcode (or your editor).
 2. Use the same values as **`web/.env`**:
    - **URL** — `https://xxxx.supabase.co` (no `/rest/v1` suffix).
    - **Publishable / anon key** — not **service_role**.
@@ -111,7 +111,7 @@ Then refresh the VitalFlow page in the browser.
 | 2 | Remove template `App`/`ContentView`; add files from **`ios/VitalFlow/VitalFlow/`** |
 | 3 | **SPM:** `supabase-swift` → product **Supabase** |
 | 4 | **iOS 16+**, **HealthKit** capability, **Info** keys for Health |
-| 5 | **`Secrets.swift`** = URL + publishable (anon) key |
+| 5 | **`Core/Supabase/Secrets.swift`** = URL + publishable (anon) key |
 | 6 | **Run** on a physical **iPhone** |
 
 ---

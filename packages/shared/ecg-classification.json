@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "codes": [
+    {
+      "code": 0,
+      "hkCase": "sinusRhythm",
+      "labelUk": "Синусовий ритм",
+      "labelShortUk": "Синус"
+    },
+    {
+      "code": 1,
+      "hkCase": "atrialFibrillation",
+      "labelUk": "Фібриляція передсердь",
+      "labelShortUk": "ФП"
+    },
+    {
+      "code": 2,
+      "hkCase": "inconclusiveOther",
+      "labelUk": "Невизначено (інше)",
+      "labelShortUk": "Інше"
+    },
+    {
+      "code": 3,
+      "hkCase": "inconclusivePoorReading",
+      "labelUk": "Невизначено (сигнал)",
+      "labelShortUk": "Сигнал"
+    },
+    {
+      "code": 4,
+      "hkCase": "inconclusiveHighHeartRate",
+      "labelUk": "Невизначено (високий пульс)",
+      "labelShortUk": "Вис. п."
+    },
+    {
+      "code": 5,
+      "hkCase": "inconclusiveLowHeartRate",
+      "labelUk": "Невизначено (низький пульс)",
+      "labelShortUk": "Низ. п."
+    },
+    {
+      "code": 98,
+      "hkCase": "notSet",
+      "labelUk": "Без класифікації",
+      "labelShortUk": "—"
+    },
+    {
+      "code": 99,
+      "hkCase": "unrecognized",
+      "labelUk": "Невідомо",
+      "labelShortUk": "?"
+    }
+  ]
+}

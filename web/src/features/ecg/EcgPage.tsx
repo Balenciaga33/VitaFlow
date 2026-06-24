@@ -11,15 +11,15 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { fetchAllHealthSamplesForMetric } from "../../entities/health-sample/fetchHealthSamplesRange";
+import { formatEcgTooltip, formatMetricAxisTick } from "../../entities/health-sample/formatMetricValue";
+import { ECG_METRIC_ID } from "../../entities/health-sample/metricsConfig";
+import type { EcgWaveformRow, HealthSampleRow } from "../../shared/api/supabase";
+import { supabase } from "../../shared/api/supabase";
+import { useI18n } from "../../shared/i18n/context";
+import { dateLocaleForAppLocale } from "../../shared/locale";
+import { LoadingOverlay } from "../../shared/ui/LoadingOverlay";
 import { EcgPrintGrid } from "./EcgPrintGrid";
-import { fetchAllHealthSamplesForMetric } from "../lib/fetchHealthSamplesRange";
-import { formatEcgTooltip, formatMetricAxisTick } from "../lib/formatMetricValue";
-import { useI18n } from "../lib/i18n/context";
-import { dateLocaleForAppLocale } from "../lib/locale";
-import { ECG_METRIC_ID } from "../lib/metricsConfig";
-import type { EcgWaveformRow, HealthSampleRow } from "../lib/supabase";
-import { supabase } from "../lib/supabase";
-import { LoadingOverlay } from "./LoadingOverlay";
 
 const chartTooltipStyles = {
   contentStyle: {

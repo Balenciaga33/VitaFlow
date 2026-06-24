@@ -10,18 +10,18 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { fetchHealthSamplesInRange } from "../lib/fetchHealthSamplesRange";
+import { fetchHealthSamplesInRange } from "../../entities/health-sample/fetchHealthSamplesRange";
 import {
   formatEcgAxisTick,
   formatEcgTooltip,
   formatSpO2AxisTick,
   formatSpO2Tooltip,
-} from "../lib/formatMetricValue";
-import { useI18n } from "../lib/i18n/context";
-import { dateLocaleForAppLocale } from "../lib/locale";
-import { COMPARISON_METRIC_OPTIONS } from "../lib/metricsConfig";
-import type { HealthSampleRow } from "../lib/supabase";
-import { LoadingOverlay } from "./LoadingOverlay";
+} from "../../entities/health-sample/formatMetricValue";
+import { COMPARISON_METRIC_OPTIONS } from "../../entities/health-sample/metricsConfig";
+import type { HealthSampleRow } from "../../shared/api/supabase";
+import { useI18n } from "../../shared/i18n/context";
+import { dateLocaleForAppLocale } from "../../shared/locale";
+import { LoadingOverlay } from "../../shared/ui/LoadingOverlay";
 
 const chartTooltipStyles = {
   contentStyle: {

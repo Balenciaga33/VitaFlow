@@ -1,16 +1,16 @@
 import { FormEvent, useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { useI18n } from "../lib/i18n/context";
-import { LOCALE_METADATA_KEY, type Locale, resolveInitialLocale, writeLocaleToStorage } from "../lib/locale";
-import { DASHBOARD_METRIC_OPTIONS, getDefaultMetricSelection } from "../lib/metricsConfig";
-import { buildNameMetadata, getProfileFirstName, getProfileLastName } from "../lib/profile";
-import { supabase } from "../lib/supabase";
+import { DASHBOARD_METRIC_OPTIONS, getDefaultMetricSelection } from "../../entities/health-sample/metricsConfig";
+import { supabase } from "../../shared/api/supabase";
+import { useI18n } from "../../shared/i18n/context";
+import { LOCALE_METADATA_KEY, type Locale, resolveInitialLocale, writeLocaleToStorage } from "../../shared/locale";
+import { buildNameMetadata, getProfileFirstName, getProfileLastName } from "../../shared/profile";
 import {
   applyThemePreference,
   type ThemePreference,
   resolveInitialTheme,
   writeThemeToStorage,
-} from "../lib/theme";
+} from "../../shared/theme";
 
 type Props = {
   session: Session;

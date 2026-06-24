@@ -9,14 +9,14 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { LoadingOverlay } from "./LoadingOverlay";
-import { CHART_PERIODS, type ChartPeriod, startDateForPeriod } from "../lib/chartPeriod";
-import { fetchAllHealthSamplesInDateRange } from "../lib/fetchHealthSamplesRange";
-import { formatMetricAxisTick, formatSpO2Tooltip } from "../lib/formatMetricValue";
-import { useI18n } from "../lib/i18n/context";
-import { dateLocaleForAppLocale } from "../lib/locale";
-import { getDashboardVisibleMetrics, SLEEP_METRIC_OPTIONS, VITAL_METRIC_OPTIONS } from "../lib/metricsConfig";
-import type { HealthSampleRow } from "../lib/supabase";
+import { LoadingOverlay } from "../../shared/ui/LoadingOverlay";
+import { fetchAllHealthSamplesInDateRange } from "../../entities/health-sample/fetchHealthSamplesRange";
+import { formatMetricAxisTick, formatSpO2Tooltip } from "../../entities/health-sample/formatMetricValue";
+import { getDashboardVisibleMetrics, SLEEP_METRIC_OPTIONS, VITAL_METRIC_OPTIONS } from "../../entities/health-sample/metricsConfig";
+import type { HealthSampleRow } from "../../shared/api/supabase";
+import { useI18n } from "../../shared/i18n/context";
+import { dateLocaleForAppLocale } from "../../shared/locale";
+import { CHART_PERIODS, type ChartPeriod, startDateForPeriod } from "./chartPeriod";
 
 const VITAL_CARD_IDS = new Set(VITAL_METRIC_OPTIONS.map((o) => o.id));
 const SLEEP_CARD_IDS = new Set(SLEEP_METRIC_OPTIONS.map((o) => o.id));

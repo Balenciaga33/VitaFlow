@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "metrics": [
+    {
+      "id": "heart_rate",
+      "category": "vital",
+      "unit": "count/min",
+      "healthKit": { "quantityType": "heartRate" },
+      "iosSyncKey": "heartRate"
+    },
+    {
+      "id": "respiratory_rate",
+      "category": "vital",
+      "unit": "count/min",
+      "healthKit": { "quantityType": "respiratoryRate" },
+      "iosSyncKey": "respiratoryRate"
+    },
+    {
+      "id": "body_temperature",
+      "category": "vital",
+      "unit": "degC",
+      "healthKit": { "quantityType": "bodyTemperature" },
+      "iosSyncKey": "bodyTemperature"
+    },
+    {
+      "id": "oxygen_saturation",
+      "category": "vital",
+      "unit": "%",
+      "healthKit": { "quantityType": "oxygenSaturation" },
+      "iosSyncKey": "oxygenSaturation"
+    },
+    {
+      "id": "ecg_classification",
+      "category": "ecg",
+      "unit": null,
+      "healthKit": { "electrocardiogram": true },
+      "iosSyncKey": "ecg"
+    },
+    {
+      "id": "sleep_asleep_hours",
+      "category": "sleep",
+      "unit": "h",
+      "healthKit": { "categoryType": "sleepAnalysis" },
+      "iosSyncKey": "sleep"
+    },
+    {
+      "id": "sleep_phase_core_hours",
+      "category": "sleep",
+      "unit": "h",
+      "healthKit": { "categoryType": "sleepAnalysis", "phase": "core" }
+    },
+    {
+      "id": "sleep_phase_deep_hours",
+      "category": "sleep",
+      "unit": "h",
+      "healthKit": { "categoryType": "sleepAnalysis", "phase": "deep" }
+    },
+    {
+      "id": "sleep_phase_rem_hours",
+      "category": "sleep",
+      "unit": "h",
+      "healthKit": { "categoryType": "sleepAnalysis", "phase": "rem" }
+    },
+    {
+      "id": "sleep_phase_awake_hours",
+      "category": "sleep",
+      "unit": "h",
+      "healthKit": { "categoryType": "sleepAnalysis", "phase": "awake" }
+    },
+    {
+      "id": "sleep_phase_unspecified_hours",
+      "category": "sleep",
+      "unit": "h",
+      "healthKit": { "categoryType": "sleepAnalysis", "phase": "unspecified" }
+    }
+  ]
+}

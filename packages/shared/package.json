@@ -1,0 +1,11 @@
+{
+  "name": "@vitaflow/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./metrics.json": "./metrics.json",
+    "./ecg-classification.json": "./ecg-classification.json"
+  }
+}

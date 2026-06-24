@@ -1,0 +1,2 @@
+-- Optional seed data for local Supabase (`supabase db reset`).
+-- Production data comes from iOS sync; leave empty for personal deployments.

@@ -1,14 +1,14 @@
 import { FormEvent, useRef, useState } from "react";
-import { useI18n } from "../lib/i18n/context";
+import { supabase } from "../../shared/api/supabase";
+import { useI18n } from "../../shared/i18n/context";
 import {
   generateSignupPassword,
   getSignupPasswordChecks,
   getSignupPasswordSummary,
   isSignupPasswordValid,
   SIGNUP_PASSWORD_MIN_LENGTH,
-} from "../lib/password";
-import { clearPasswordRecoveryPending } from "../lib/passwordRecovery";
-import { supabase } from "../lib/supabase";
+} from "./password";
+import { clearPasswordRecoveryPending } from "./passwordRecovery";
 
 type Props = {
   onComplete: () => void;
